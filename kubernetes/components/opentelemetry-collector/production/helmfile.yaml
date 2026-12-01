@@ -9,6 +9,6 @@ releases:
   - name: opentelemetry-collector
     namespace: monitoring
     chart: opentelemetry/opentelemetry-collector
-    version: "0.182.0"
+    version: "0.183.2"
     values:
       - values.yaml.gotmpl
