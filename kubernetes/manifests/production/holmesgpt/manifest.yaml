@@ -606,7 +606,7 @@ metadata:
   namespace: holmesgpt
 type: Opaque
 data:
-  apiKey: "ejRPNjZ3RUtrbllRTEtld25rT21jZVFOWmoxc2Z6cHpIVzdBWFllWQ=="
+  apiKey: "RldzbGRmSkw1dUtyRENBUEJPM3dFT0FQd1VKNnhRRjIzQ3ZSd2F5TQ=="
 ---
 # Source: holmes/templates/toolset-config.yaml
 apiVersion: v1
