@@ -598,6 +598,16 @@ metadata:
   name: holmesgpt
   namespace: holmesgpt
 ---
+# Source: holmes/templates/api-auth-secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: holmesgpt-holmes-api-auth
+  namespace: holmesgpt
+type: Opaque
+data:
+  apiKey: "ejRPNjZ3RUtrbllRTEtld25rT21jZVFOWmoxc2Z6cHpIVzdBWFllWQ=="
+---
 # Source: holmes/templates/toolset-config.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -1089,7 +1099,7 @@ spec:
       dnsPolicy: ClusterFirst
       containers:
       - name: holmes
-        image: "robustadev/holmes:0.48.0"
+        image: "robustadev/holmes:0.49.0"
         imagePullPolicy: IfNotPresent
         # Read-only root filesystem for security hardening.
         # /tmp is mounted as a writable emptyDir for ephemeral tool result files.
@@ -1130,6 +1140,14 @@ spec:
             value: "true"
           - name: SENTRY_DSN
             value: 
+          
+          - name: HOLMES_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: holmesgpt-holmes-api-auth
+                key: apiKey
+          - name: HOLMES_API_AUTH_CHECKSUM  # rolls the pods when apiAuth changes
+            value: 24ff4c5a21ebe5ea53c49174ed55b035f5fc7670c26a7737310674dbf77796c6
           
           
           - name: AWS_REGION_NAME
