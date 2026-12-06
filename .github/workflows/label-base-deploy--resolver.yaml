@@ -20,7 +20,7 @@ jobs:
       id-token: write
       contents: write # the helmfile hydrator pushes hydrated manifests
       pull-requests: write
-    uses: panicboat/.github/.github/workflows/reusable--label-base-deploy--resolver.yaml@5cdc9877edabfc6f69bf8c8a339ac8f2f57a7cc3 # v0.3.4
+    uses: panicboat/.github/.github/workflows/reusable--label-base-deploy--resolver.yaml@1ca619d75d80a07ca5157870cb0cdb4e1c543706 # v0.3.5
     with:
       app-id: ${{ vars.APP_ID }}
     secrets:

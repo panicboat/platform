@@ -11,7 +11,7 @@ jobs:
   ci-gatekeeper:
     permissions:
       actions: read
-    uses: panicboat/.github/.github/workflows/reusable--ci-gatekeeper.yaml@5cdc9877edabfc6f69bf8c8a339ac8f2f57a7cc3 # v0.3.4
+    uses: panicboat/.github/.github/workflows/reusable--ci-gatekeeper.yaml@1ca619d75d80a07ca5157870cb0cdb4e1c543706 # v0.3.5
     with:
       # The AI review is advisory; an Anthropic API outage must not block merges through this required check.
       exclude-workflow-names: Renovate Major Review
