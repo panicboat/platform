@@ -6,10 +6,10 @@ metadata:
   name: opentelemetry-collector
   namespace: monitoring
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -21,10 +21,10 @@ metadata:
   name: opentelemetry-collector-agent
   namespace: monitoring
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -68,6 +68,7 @@ data:
           - k8s.statefulset.uid
           - container.image.tags
           - container.image.name
+          - container.id
           - k8s.cluster.uid
           - service.namespace
           - service.name
@@ -209,10 +210,10 @@ kind: ClusterRole
 metadata:
   name: opentelemetry-collector
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -233,10 +234,10 @@ kind: ClusterRoleBinding
 metadata:
   name: opentelemetry-collector
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -256,10 +257,10 @@ metadata:
   name: opentelemetry-collector
   namespace: monitoring
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -294,10 +295,10 @@ metadata:
   name: opentelemetry-collector-agent
   namespace: monitoring
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
@@ -313,7 +314,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 4eff44828420fca9f6ccde904f6486a2c1ab676a80107080394027bedcb0a47b
+        checksum/config: 6fcd5128b4342eb3437319a4a13e5a2cb7365f98788ff9f84b2fa7d19995af4e
         
       labels:
         app.kubernetes.io/name: opentelemetry-collector
@@ -447,10 +448,10 @@ metadata:
   name: opentelemetry-collector
   namespace: monitoring
   labels:
-    helm.sh/chart: opentelemetry-collector-0.183.2
+    helm.sh/chart: opentelemetry-collector-0.184.3
     app.kubernetes.io/name: opentelemetry-collector
     app.kubernetes.io/instance: opentelemetry-collector
-    app.kubernetes.io/version: "0.165.0"
+    app.kubernetes.io/version: "0.166.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-collector
     app.kubernetes.io/component: agent-collector
