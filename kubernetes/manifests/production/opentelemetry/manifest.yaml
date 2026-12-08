@@ -7,9 +7,9 @@ metadata:
   name: opentelemetry-operator
   namespace: opentelemetry-operator-system
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -4273,7 +4273,6 @@ spec:
                           configMap:
                             properties:
                               key:
-                                default: ca.crt
                                 type: string
                               name:
                                 minLength: 1
@@ -10923,7 +10922,7 @@ spec:
                 type: string
             type: object
         type: object
-    served: true
+    served: false
     storage: false
     subresources:
       scale:
@@ -14494,7 +14493,6 @@ spec:
                               configMap:
                                 properties:
                                   key:
-                                    default: ca.crt
                                     type: string
                                   name:
                                     minLength: 1
@@ -19159,9 +19157,9 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19569,9 +19567,9 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19591,9 +19589,9 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19790,9 +19788,9 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19813,9 +19811,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19837,9 +19835,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19860,9 +19858,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -19881,9 +19879,9 @@ spec:
       annotations:
         kubectl.kubernetes.io/default-container: manager
       labels:
-        helm.sh/chart: opentelemetry-operator-0.129.3
+        helm.sh/chart: opentelemetry-operator-0.130.0
         app.kubernetes.io/name: opentelemetry-operator
-        app.kubernetes.io/version: "0.162.0"
+        app.kubernetes.io/version: "0.164.0"
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: opentelemetry-operator
         app.kubernetes.io/instance: opentelemetry-operator
@@ -19899,7 +19897,7 @@ spec:
             - --health-probe-addr=:8081
             - --webhook-port=9443
             - --collector-image=otel/opentelemetry-collector-contrib:0.151.0
-            - --target-allocator-image=ghcr.io/open-telemetry/opentelemetry-operator/target-allocator:0.162.0
+            - --target-allocator-image=ghcr.io/open-telemetry/opentelemetry-operator/target-allocator:0.164.0
           command:
             - /manager
           env:
@@ -19913,7 +19911,7 @@ spec:
                   fieldPath: spec.serviceAccountName
             - name: ENABLE_WEBHOOKS
               value: "true"
-          image: "ghcr.io/open-telemetry/opentelemetry-operator/opentelemetry-operator:0.162.0"
+          image: "ghcr.io/open-telemetry/opentelemetry-operator/opentelemetry-operator:0.164.0"
           name: manager
           imagePullPolicy: IfNotPresent
           ports:
@@ -19974,9 +19972,9 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -20002,9 +20000,9 @@ metadata:
   annotations:
     cert-manager.io/inject-ca-from: opentelemetry-operator-system/opentelemetry-operator-serving-cert
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -20087,9 +20085,9 @@ metadata:
   name: opentelemetry-operator
   namespace: opentelemetry-operator-system
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
@@ -20113,9 +20111,9 @@ metadata:
   annotations:
     cert-manager.io/inject-ca-from: opentelemetry-operator-system/opentelemetry-operator-serving-cert
   labels:
-    helm.sh/chart: opentelemetry-operator-0.129.3
+    helm.sh/chart: opentelemetry-operator-0.130.0
     app.kubernetes.io/name: opentelemetry-operator
-    app.kubernetes.io/version: "0.162.0"
+    app.kubernetes.io/version: "0.164.0"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: opentelemetry-operator
     app.kubernetes.io/instance: opentelemetry-operator
