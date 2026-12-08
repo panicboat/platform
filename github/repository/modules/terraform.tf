@@ -4,7 +4,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.74"
+      version = "~> 6.75"
     }
     github = {
       source  = "integrations/github"
