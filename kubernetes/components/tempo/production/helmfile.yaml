@@ -13,6 +13,6 @@ releases:
   - name: tempo
     namespace: monitoring
     chart: grafana-community/tempo
-    version: "3.2.1"
+    version: "3.2.2"
     values:
       - values.yaml.gotmpl
