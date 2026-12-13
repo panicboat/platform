@@ -6,10 +6,10 @@ metadata:
   name: tempo
   namespace: monitoring
   labels:
-    helm.sh/chart: tempo-3.2.1
+    helm.sh/chart: tempo-3.2.2
     app.kubernetes.io/name: tempo
     app.kubernetes.io/instance: tempo
-    app.kubernetes.io/version: "3.1.1"
+    app.kubernetes.io/version: "3.1.2"
     app.kubernetes.io/managed-by: Helm
 automountServiceAccountToken: true
 ---
@@ -20,10 +20,10 @@ metadata:
   name: tempo
   namespace: monitoring
   labels:
-    helm.sh/chart: tempo-3.2.1
+    helm.sh/chart: tempo-3.2.2
     app.kubernetes.io/name: tempo
     app.kubernetes.io/instance: tempo
-    app.kubernetes.io/version: "3.1.1"
+    app.kubernetes.io/version: "3.1.2"
     app.kubernetes.io/managed-by: Helm
 data:
   overrides.yaml: |
@@ -107,10 +107,10 @@ metadata:
   name: tempo-headless
   namespace: monitoring
   labels:
-    helm.sh/chart: tempo-3.2.1
+    helm.sh/chart: tempo-3.2.2
     app.kubernetes.io/name: tempo
     app.kubernetes.io/instance: tempo
-    app.kubernetes.io/version: "3.1.1"
+    app.kubernetes.io/version: "3.1.2"
     app.kubernetes.io/managed-by: Helm
     prometheus.io/service-monitor: "false"
 spec:
@@ -169,10 +169,10 @@ metadata:
   name: tempo
   namespace: monitoring
   labels:
-    helm.sh/chart: tempo-3.2.1
+    helm.sh/chart: tempo-3.2.2
     app.kubernetes.io/name: tempo
     app.kubernetes.io/instance: tempo
-    app.kubernetes.io/version: "3.1.1"
+    app.kubernetes.io/version: "3.1.2"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -228,10 +228,10 @@ metadata:
   name: tempo
   namespace: monitoring
   labels:
-    helm.sh/chart: tempo-3.2.1
+    helm.sh/chart: tempo-3.2.2
     app.kubernetes.io/name: tempo
     app.kubernetes.io/instance: tempo
-    app.kubernetes.io/version: "3.1.1"
+    app.kubernetes.io/version: "3.1.2"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -246,14 +246,14 @@ spec:
         app.kubernetes.io/name: tempo
         app.kubernetes.io/instance: tempo
       annotations:
-        checksum/config: 793a1b1d67e30a07a1946f6825d870e68fbdbccdce7c6be6662c54c1eae4075f
+        checksum/config: 274b0db444dc0e18454f40d66f2610af931e9b7ac3a4a8c8b3d587f5ace1b8f3
     spec:
       serviceAccountName: tempo
       automountServiceAccountToken: true
       containers:
       - args:
         - -config.file=/conf/tempo.yaml
-        image: docker.io/grafana/tempo:3.1.1
+        image: docker.io/grafana/tempo:3.1.2
         imagePullPolicy: IfNotPresent
         name: tempo
         ports:
@@ -349,16 +349,16 @@ metadata:
   namespace: monitoring
   labels:
     app: tempo
-    chart: tempo-3.2.1
+    chart: tempo-3.2.2
     heritage: Helm
     release: kube-prometheus-stack
 spec:
   selector:
     matchLabels:
-      helm.sh/chart: tempo-3.2.1
+      helm.sh/chart: tempo-3.2.2
       app.kubernetes.io/name: tempo
       app.kubernetes.io/instance: tempo
-      app.kubernetes.io/version: "3.1.1"
+      app.kubernetes.io/version: "3.1.2"
       app.kubernetes.io/managed-by: Helm
     matchExpressions:
       - key: prometheus.io/service-monitor
