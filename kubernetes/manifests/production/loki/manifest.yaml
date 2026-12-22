@@ -6,10 +6,10 @@ metadata:
   name: loki-gateway
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: gateway
 automountServiceAccountToken: false
 ---
@@ -20,10 +20,10 @@ metadata:
   name: loki-memcached
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: memcached
 automountServiceAccountToken: false
 ---
@@ -34,10 +34,10 @@ metadata:
   name: loki
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
 automountServiceAccountToken: true
 ---
 # Source: loki/templates/config.yaml
@@ -47,10 +47,10 @@ metadata:
   name: loki
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
 data:
   config.yaml: |
     
@@ -180,10 +180,10 @@ metadata:
   name: loki-gateway
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: gateway
 data:
   nginx.conf: |
@@ -238,6 +238,12 @@ data:
         default   $http_x_query_tags; # Otherwise, preserve the original value
       }
     
+      # X-Scope-OrgID for gateway.nginxConfig.locationSnippet. With loki.tenants, each Basic Auth user
+      # is mapped to its tenant and the gateway admin may choose the tenant itself.
+      map $remote_user $loki_gateway_orgid {
+        default $http_x_scope_orgid;
+      }
+    
       server {
         listen             8080;
         listen             [::]:8080;
@@ -265,7 +271,7 @@ data:
     
         ########################################################
         # Configure backend targets
-        location ^~ /ui {
+        location ^~ /ui/ {
           
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
           proxy_pass       $backend$request_uri;
@@ -282,53 +288,13 @@ data:
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
           proxy_pass       $backend$request_uri;
         }
-        location = /distributor/ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
         location = /otlp/v1/logs {
           
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
           proxy_pass       $backend$request_uri;
         }
     
-        # Ingester
-        location = /flush {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-        location ^~ /ingester/ {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-        location = /ingester {
-          
-          internal;        # to suppress 301
-        }
-    
-        # Ring
-        location = /ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-    
-        # MemberListKV
-        location = /memberlist {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-    
         # Ruler
-        location = /ruler/ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
         location = /api/prom/rules {
           
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
@@ -361,38 +327,12 @@ data:
         }
     
         # Compactor
-        location = /compactor/ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
         location = /loki/api/v1/delete {
           
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
           proxy_pass       $backend$request_uri;
         }
         location = /loki/api/v1/cache/generation_numbers {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-    
-        # IndexGateway
-        location = /indexgateway/ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-    
-        # QueryScheduler
-        location = /scheduler/ring {
-          
-          set $backend     "http://loki.monitoring.svc.cluster.local:3100";
-          proxy_pass       $backend$request_uri;
-        }
-    
-        # Config
-        location = /config {
           
           set $backend     "http://loki.monitoring.svc.cluster.local:3100";
           proxy_pass       $backend$request_uri;
@@ -618,10 +558,10 @@ metadata:
   name: loki-runtime
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
 data:
   runtime-config.yaml: |
     {}
@@ -631,10 +571,10 @@ kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
   name: loki-clusterrole
 rules:
 - apiGroups: [""] # "" indicates the core API group
@@ -647,10 +587,10 @@ apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: loki-clusterrolebinding
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
 subjects:
   - kind: ServiceAccount
     name: loki
@@ -667,10 +607,10 @@ metadata:
   name: loki-gateway-exporter
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: gateway
   annotations:
 spec:
@@ -692,10 +632,10 @@ metadata:
   name: loki-gateway
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: gateway
     prometheus.io/service-monitor: "false"
   annotations:
@@ -718,10 +658,10 @@ metadata:
   name: "loki"
   namespace: "monitoring"
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: "single-binary"
   annotations:
 spec:
@@ -753,10 +693,10 @@ metadata:
   name: "loki-headless"
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: "single-binary"
     prometheus.io/service-monitor: "false"
     variant: headless
@@ -791,10 +731,10 @@ metadata:
   name: loki-memberlist
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
   annotations:
 spec:
   type: ClusterIP
@@ -816,10 +756,10 @@ metadata:
   name: loki-gateway
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: gateway
 spec:
   replicas: 1
@@ -834,7 +774,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: fce51263536a156a9e1fed3c8c18c657d9ca3196e0ecba14d825154208cd0187
+        checksum/config: a89643b0a9cd05d7c272ad7be41083fd835d1882dd10215e1f84d6419d162415
       labels:
         app.kubernetes.io/name: loki
         app.kubernetes.io/instance: loki
@@ -854,7 +794,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: nginx
-          image: docker.io/nginx/nginx-unprivileged:1.31.9-alpine3.24
+          image: docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -889,7 +829,7 @@ spec:
               cpu: 15m
               memory: 64Mi
         - name: exporter
-          image: ghcr.io/jkroepke/access-log-exporter:1.0.3
+          image: ghcr.io/jkroepke/access-log-exporter:1.0.5
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4040
@@ -961,10 +901,10 @@ metadata:
   name: "loki"
   namespace: "monitoring"
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     app.kubernetes.io/component: single-binary
 spec:
   replicas: 1
@@ -1030,7 +970,7 @@ spec:
           emptyDir: {}
       containers:
         - name: loki
-          image: docker.io/grafana/loki:3.7.10
+          image: docker.io/grafana/loki:3.7.11
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/loki/config/config.yaml
@@ -1174,10 +1114,10 @@ metadata:
   name: loki
   namespace: monitoring
   labels:
-    helm.sh/chart: loki-21.4.3
+    helm.sh/chart: loki-22.0.1
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.7.10"
+    app.kubernetes.io/version: "3.7.11"
     release: kube-prometheus-stack
 spec:
   selector:
