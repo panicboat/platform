@@ -591,6 +591,39 @@ spec:
           jsonPath: .metadata.creationTimestamp
 
 ---
+# Source: holmes/templates/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: holmesgpt-holmes-network-policy
+  namespace: holmesgpt
+  labels:
+    app: holmes
+    
+spec:
+  podSelector:
+    matchLabels:
+      app: holmes
+  policyTypes:
+  - Ingress
+  ingress:
+  # The Robusta runner and the Holmes operator, in any namespace.
+  - from:
+    - namespaceSelector: {}
+      podSelector:
+        matchLabels:
+          robustaComponent: runner
+    - namespaceSelector: {}
+      podSelector:
+        matchLabels:
+          app: holmes-operator
+    ports:
+    - protocol: TCP
+      port: 5050
+    # Istio ambient mode delivers meshed traffic on this port.
+    - protocol: TCP
+      port: 15008
+---
 # Source: holmes/templates/holmesgpt-service-account.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -606,7 +639,7 @@ metadata:
   namespace: holmesgpt
 type: Opaque
 data:
-  apiKey: "b1ZpV2RPeWJVY0RvRkZ1dVJjQ1RwREFkV1dybTQ5Q3hoSjVYU2Nlaw=="
+  apiKey: "ZG1ralg3QUhMVWFPVDhqSDZTcXBJQTdGNEtKTTVNNGgzclowenlHcA=="
 ---
 # Source: holmes/templates/toolset-config.yaml
 apiVersion: v1
@@ -1099,7 +1132,7 @@ spec:
       dnsPolicy: ClusterFirst
       containers:
       - name: holmes
-        image: "robustadev/holmes:0.49.0"
+        image: "robustadev/holmes:0.50.0"
         imagePullPolicy: IfNotPresent
         # Read-only root filesystem for security hardening.
         # /tmp is mounted as a writable emptyDir for ephemeral tool result files.
