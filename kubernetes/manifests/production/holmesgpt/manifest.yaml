@@ -639,7 +639,7 @@ metadata:
   namespace: holmesgpt
 type: Opaque
 data:
-  apiKey: "SGY3RDNWZlhsMkQzVlpERnVEbnQ2eWw1RkNJd1MzdFMwTU1OQWRtRA=="
+  apiKey: "MWlpbXF3VjdUakUzV2ltemJrYnJNd0FWZ2VHcmdVY25xOGIxV1BmSQ=="
 ---
 # Source: holmes/templates/toolset-config.yaml
 apiVersion: v1
